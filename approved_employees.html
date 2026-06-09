@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Approved Employees</title>
+</head>
+<body>
+
+<h2>Approved Employees</h2>
+
+<a href="/employees">Back</a>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Skills</th>
+    <th>Status</th>
+</tr>
+
+{% for emp in employees %}
+<tr>
+    <td>{{ emp[0] }}</td>
+    <td>{{ emp[1] }}</td>
+    <td>{{ emp[2] }}</td>
+    <td>{{ emp[3] }}</td>
+    <td>{{ emp[4] }}</td>
+    <td>{{ emp[5] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

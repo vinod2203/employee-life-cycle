@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employees</title>
+</head>
+<body>
+
+<h2>Candidate List</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Skills</th>
+    <th>Status</th>
+    <th>Team</th>
+    <th>Task</th>
+    <th>Company Email</th>
+    <th>Daily Update</th>
+    <th>Action</th>
+</tr>
+
+{% for c in candidates %}
+<tr>
+
+    <td>{{ c[0] }}</td>
+    <td>{{ c[1] }}</td>
+    <td>{{ c[2] }}</td>
+    <td>{{ c[3] }}</td>
+    <td>{{ c[4] }}</td>
+    <td>{{ c[5] }}</td>
+
+    <!-- TEAM ASSIGNMENT -->
+    <td>
+        {{ c[6] if c[6] else "Not Assigned" }}
+
+        <br><br>
+
+        <form action="/assign_team/{{ c[0] }}" method="POST">
+
+            <select name="team">
+
+                <option value="Cloud Team">
+                    Cloud Team
+                </option>
+
+                <option value="Development Team">
+                    Development Team
+                </option>
+
+                <option value="Testing Team">
+                    Testing Team
+                </option>
+
+                <option value="HR Team">
+                    HR Team
+                </option>
+
+            </select>
+
+            <button type="submit">
+                Assign
+            </button>
+
+        </form>
+    </td>
+
+    <!-- TASK -->
+    <td>
+        {{ c[7] if c[7] else "No Task Assigned" }}
+    </td>
+
+    <!-- COMPANY EMAIL -->
+    <td>
+        {{ c[8] if c[8] else "Not Assigned" }}
+    </td>
+
+    <!-- DAILY UPDATE -->
+    <td>
+
+        {{ c[9] if c[9] else "No Update" }}
+
+        <br><br>
+
+        <form action="/update/{{ c[0] }}" method="POST">
+
+            <input
+                type="text"
+                name="update_text"
+                placeholder="Enter update"
+            >
+
+            <button type="submit">
+                Save
+            </button>
+
+        </form>
+
+    </td>
+
+    <!-- ACTIONS -->
+    <td>
+
+        <a href="/approve/{{ c[0] }}">
+            Approve
+        </a>
+
+        |
+
+        <a href="/reject/{{ c[0] }}">
+            Reject
+        </a>
+
+        |
+
+        <a href="/terminate/{{ c[0] }}">
+            Terminate
+        </a>
+
+    </td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+<br><br>
+
+<a href="/candidates">
+    Add New Candidate
+</a>
+
+|
+
+<a href="/dashboard">
+    Dashboard
+</a>
+
+</body>
+</html>
